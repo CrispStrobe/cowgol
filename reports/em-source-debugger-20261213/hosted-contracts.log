@@ -1,0 +1,254 @@
+2026-12-13T16:56:47.8341035Z ##[group]Run node --test tests/em/test_wasm_host.mjs tests/em/test_debug_session.mjs
+2026-12-13T16:56:47.8341626Z [36;1mnode --test tests/em/test_wasm_host.mjs tests/em/test_debug_session.mjs[0m
+2026-12-13T16:56:48.4002694Z shell: /usr/bin/bash -e {0}
+2026-12-13T16:56:48.4003105Z env:
+2026-12-13T16:56:48.4003357Z   ACK_REPOSITORY: CrispStrobe/ack
+2026-12-13T16:56:48.4003806Z   ACK_REVISION: 8c6877fa9f18d45a00254d51efcd2d051f195ddc
+2026-12-13T16:56:48.4004177Z   ACK_WASM_REVISION: 77307c1b76adce6d862971824382d7783385637c
+2026-12-13T16:56:48.4004529Z   ACK_WASM_ASSET: ack-external-em-wasm.zip
+2026-12-13T16:56:48.4005004Z   ACK_WASM_SHA256: 98e15ddecf3820af24e210e6dbf1a55de9da50a1a38a9b064ef29b140b59098e
+2026-12-13T16:56:48.4005364Z ##[endgroup]
+2026-12-13T16:56:48.4798382Z TAP version 13
+2026-12-13T16:56:48.5196630Z # Subtest: em22 O0 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5201782Z ok 1 - em22 O0 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5202674Z   ---
+2026-12-13T16:56:48.5203767Z   duration_ms: 11.711349
+2026-12-13T16:56:48.5204341Z   type: 'test'
+2026-12-13T16:56:48.5204646Z   ...
+2026-12-13T16:56:48.5205328Z # Subtest: em22 O1 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5206087Z ok 2 - em22 O1 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5206621Z   ---
+2026-12-13T16:56:48.5206975Z   duration_ms: 1.034393
+2026-12-13T16:56:48.5207299Z   type: 'test'
+2026-12-13T16:56:48.5207603Z   ...
+2026-12-13T16:56:48.5225837Z # Subtest: em44 O0 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5251657Z ok 3 - em44 O0 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5252323Z   ---
+2026-12-13T16:56:48.5252680Z   duration_ms: 2.330114
+2026-12-13T16:56:48.5253041Z   type: 'test'
+2026-12-13T16:56:48.5253404Z   ...
+2026-12-13T16:56:48.5280481Z # Subtest: em44 O1 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5301347Z ok 4 - em44 O1 binds original source, readable EM and image through its owned link
+2026-12-13T16:56:48.5302068Z   ---
+2026-12-13T16:56:48.5302563Z   duration_ms: 1.2495
+2026-12-13T16:56:48.5303078Z   type: 'test'
+2026-12-13T16:56:48.5303462Z   ...
+2026-12-13T16:56:48.5304530Z # Subtest: invalid request profiles, UTF-8 limits and malformed inputs fail before compilation
+2026-12-13T16:56:48.5305767Z ok 5 - invalid request profiles, UTF-8 limits and malformed inputs fail before compilation
+2026-12-13T16:56:48.5306513Z   ---
+2026-12-13T16:56:48.5310746Z   duration_ms: 6.891089
+2026-12-13T16:56:48.5311240Z   type: 'test'
+2026-12-13T16:56:48.5311678Z   ...
+2026-12-13T16:56:48.5317278Z # Subtest: argument limits are checked without concatenating or copying oversized argument arrays
+2026-12-13T16:56:48.5318787Z ok 6 - argument limits are checked without concatenating or copying oversized argument arrays
+2026-12-13T16:56:48.5319377Z   ---
+2026-12-13T16:56:48.5319659Z   duration_ms: 3.118275
+2026-12-13T16:56:48.5320336Z   type: 'test'
+2026-12-13T16:56:48.5320621Z   ...
+2026-12-13T16:56:48.5361398Z # Subtest: project, runtime and guest inputs are snapshotted before the first asynchronous compiler stage
+2026-12-13T16:56:48.5368038Z ok 7 - project, runtime and guest inputs are snapshotted before the first asynchronous compiler stage
+2026-12-13T16:56:48.5368665Z   ---
+2026-12-13T16:56:48.5369113Z   duration_ms: 2.653567
+2026-12-13T16:56:48.5369480Z   type: 'test'
+2026-12-13T16:56:48.5369804Z   ...
+2026-12-13T16:56:48.5371004Z # Subtest: compiler failure and malformed generated/linked data release owned resources
+2026-12-13T16:56:48.5371972Z ok 8 - compiler failure and malformed generated/linked data release owned resources
+2026-12-13T16:56:48.5372469Z   ---
+2026-12-13T16:56:48.5372756Z   duration_ms: 0.81565
+2026-12-13T16:56:48.5373173Z   type: 'test'
+2026-12-13T16:56:48.5373463Z   ...
+2026-12-13T16:56:48.5374299Z # Subtest: a valid old image cannot conceal a failed link or a different target/language
+2026-12-13T16:56:48.5375048Z ok 9 - a valid old image cannot conceal a failed link or a different target/language
+2026-12-13T16:56:48.5375520Z   ---
+2026-12-13T16:56:48.5375899Z   duration_ms: 0.581085
+2026-12-13T16:56:48.5376216Z   type: 'test'
+2026-12-13T16:56:48.5376506Z   ...
+2026-12-13T16:56:48.5572572Z # Subtest: pre-aborted and mid-compile cancellation cannot start ACK linking later
+2026-12-13T16:56:48.5573601Z ok 10 - pre-aborted and mid-compile cancellation cannot start ACK linking later
+2026-12-13T16:56:48.5574372Z   ---
+2026-12-13T16:56:48.5574763Z   duration_ms: 1.086048
+2026-12-13T16:56:48.5575270Z   type: 'test'
+2026-12-13T16:56:48.5575627Z   ...
+2026-12-13T16:56:48.5588664Z # Subtest: monotonic setup deadline rejects synchronous work that finishes before its timer callback can run
+2026-12-13T16:56:48.5589744Z ok 11 - monotonic setup deadline rejects synchronous work that finishes before its timer callback can run
+2026-12-13T16:56:48.5590556Z   ---
+2026-12-13T16:56:48.5590899Z   duration_ms: 21.598717
+2026-12-13T16:56:48.5591216Z   type: 'test'
+2026-12-13T16:56:48.5591491Z   ...
+2026-12-13T16:56:48.5592024Z # Subtest: cancellation while hashing cannot publish a finished session and disposes ACK
+2026-12-13T16:56:48.5592755Z ok 12 - cancellation while hashing cannot publish a finished session and disposes ACK
+2026-12-13T16:56:48.5593212Z   ---
+2026-12-13T16:56:48.5593501Z   duration_ms: 0.631165
+2026-12-13T16:56:48.5593860Z   type: 'test'
+2026-12-13T16:56:48.5594156Z   ...
+2026-12-13T16:56:48.5600894Z # Subtest: stale main source, filename and image/session bindings preserve the current cursor
+2026-12-13T16:56:48.5602024Z ok 13 - stale main source, filename and image/session bindings preserve the current cursor
+2026-12-13T16:56:48.5602409Z   ---
+2026-12-13T16:56:48.5602686Z   duration_ms: 1.572709
+2026-12-13T16:56:48.5602938Z   type: 'test'
+2026-12-13T16:56:48.5603159Z   ...
+2026-12-13T16:56:48.5626985Z # Subtest: step modes derive their event/frame from private accepted stops, including repeated source lines
+2026-12-13T16:56:48.5627740Z ok 14 - step modes derive their event/frame from private accepted stops, including repeated source lines
+2026-12-13T16:56:48.5628368Z   ---
+2026-12-13T16:56:48.5628708Z   duration_ms: 2.011524
+2026-12-13T16:56:48.5629042Z   type: 'test'
+2026-12-13T16:56:48.5629362Z   ...
+2026-12-13T16:56:48.5631829Z # Subtest: only marked breakpoints are accepted; continuation without a breakpoint runs to completion
+2026-12-13T16:56:48.5632636Z ok 15 - only marked breakpoints are accepted; continuation without a breakpoint runs to completion
+2026-12-13T16:56:48.5633057Z   ---
+2026-12-13T16:56:48.5633272Z   duration_ms: 0.903728
+2026-12-13T16:56:48.5633562Z   type: 'test'
+2026-12-13T16:56:48.5633812Z   ...
+2026-12-13T16:56:48.5638841Z # Subtest: private image and original inputs survive supplier/caller mutation; complete replay files are not recycled
+2026-12-13T16:56:48.5639870Z ok 16 - private image and original inputs survive supplier/caller mutation; complete replay files are not recycled
+2026-12-13T16:56:48.5640669Z   ---
+2026-12-13T16:56:48.5641008Z   duration_ms: 0.880458
+2026-12-13T16:56:48.5641367Z   type: 'test'
+2026-12-13T16:56:48.5641687Z   ...
+2026-12-13T16:56:48.5653365Z # Subtest: malformed stop/model/output results are rejected without advancing the private cursor
+2026-12-13T16:56:48.5654333Z ok 17 - malformed stop/model/output results are rejected without advancing the private cursor
+2026-12-13T16:56:48.5654927Z   ---
+2026-12-13T16:56:48.5655223Z   duration_ms: 1.38134
+2026-12-13T16:56:48.5655572Z   type: 'test'
+2026-12-13T16:56:48.5655870Z   ...
+2026-12-13T16:56:48.5691222Z # Subtest: cancel rejects immediately even if the supplier ignores abort, and late results stay suppressed
+2026-12-13T16:56:48.5692426Z ok 18 - cancel rejects immediately even if the supplier ignores abort, and late results stay suppressed
+2026-12-13T16:56:48.5693031Z   ---
+2026-12-13T16:56:48.5693652Z   duration_ms: 0.949568
+2026-12-13T16:56:48.5693984Z   type: 'test'
+2026-12-13T16:56:48.5694271Z   ...
+2026-12-13T16:56:48.5711335Z # Subtest: restart while pending invalidates the old generation and permits a fresh independent action
+2026-12-13T16:56:48.5712542Z ok 19 - restart while pending invalidates the old generation and permits a fresh independent action
+2026-12-13T16:56:48.5713366Z   ---
+2026-12-13T16:56:48.5713749Z   duration_ms: 2.091663
+2026-12-13T16:56:48.5714198Z   type: 'test'
+2026-12-13T16:56:48.5714594Z   ...
+2026-12-13T16:56:48.5715307Z # Subtest: dispose is idempotent and invalidates an in-flight replay and every later action
+2026-12-13T16:56:48.5716256Z ok 20 - dispose is idempotent and invalidates an in-flight replay and every later action
+2026-12-13T16:56:48.5716911Z   ---
+2026-12-13T16:56:48.5717710Z   duration_ms: 2.269249
+2026-12-13T16:56:48.5718279Z   type: 'test'
+2026-12-13T16:56:48.5718585Z   ...
+2026-12-13T16:56:48.5719254Z # Subtest: dispose keeps its own reason when the supplier rejects synchronously on AbortSignal
+2026-12-13T16:56:48.5720254Z ok 21 - dispose keeps its own reason when the supplier rejects synchronously on AbortSignal
+2026-12-13T16:56:48.5720790Z   ---
+2026-12-13T16:56:48.5721142Z   duration_ms: 0.779064
+2026-12-13T16:56:48.5721488Z   type: 'test'
+2026-12-13T16:56:48.5721819Z   ...
+2026-12-13T16:56:48.5747324Z # Subtest: external cancellation, deadline and guest failure preserve a valid previous stop for retry
+2026-12-13T16:56:48.5748115Z ok 22 - external cancellation, deadline and guest failure preserve a valid previous stop for retry
+2026-12-13T16:56:48.5748724Z   ---
+2026-12-13T16:56:48.5749008Z   duration_ms: 3.09439
+2026-12-13T16:56:48.5749523Z   type: 'test'
+2026-12-13T16:56:48.5749751Z   ...
+2026-12-13T16:56:48.5755561Z # Subtest: cancellation from guest-start progress suppresses the result and all later progress
+2026-12-13T16:56:48.5756308Z ok 23 - cancellation from guest-start progress suppresses the result and all later progress
+2026-12-13T16:56:48.5756800Z   ---
+2026-12-13T16:56:48.5757106Z   duration_ms: 0.853063
+2026-12-13T16:56:48.5757351Z   type: 'test'
+2026-12-13T16:56:48.5757566Z   ...
+2026-12-13T16:56:48.5766282Z # Subtest: a cleanup exception cannot escape cancellation callbacks or mask the abort
+2026-12-13T16:56:48.5767159Z ok 24 - a cleanup exception cannot escape cancellation callbacks or mask the abort
+2026-12-13T16:56:48.5767864Z   ---
+2026-12-13T16:56:48.5768210Z   duration_ms: 0.789898
+2026-12-13T16:56:48.5768666Z   type: 'test'
+2026-12-13T16:56:48.5769093Z   ...
+2026-12-13T16:56:48.5818582Z # Subtest: models and their ACK destinations
+2026-12-13T16:56:48.5819294Z ok 25 - models and their ACK destinations
+2026-12-13T16:56:48.5820399Z   ---
+2026-12-13T16:56:48.5821069Z   duration_ms: 7.545611
+2026-12-13T16:56:48.5821442Z   type: 'test'
+2026-12-13T16:56:48.5821742Z   ...
+2026-12-13T16:56:48.5822362Z # Subtest: em44 runs its own three stages in order with the native include order
+2026-12-13T16:56:48.5823121Z ok 26 - em44 runs its own three stages in order with the native include order
+2026-12-13T16:56:48.5823655Z   ---
+2026-12-13T16:56:48.5823944Z   duration_ms: 2.640769
+2026-12-13T16:56:48.5824281Z   type: 'test'
+2026-12-13T16:56:48.5824620Z   ...
+2026-12-13T16:56:48.5825140Z # Subtest: em22 runs its own three stages in order with the native include order
+2026-12-13T16:56:48.5825907Z ok 27 - em22 runs its own three stages in order with the native include order
+2026-12-13T16:56:48.5826392Z   ---
+2026-12-13T16:56:48.5826702Z   duration_ms: 0.643667
+2026-12-13T16:56:48.5827075Z   type: 'test'
+2026-12-13T16:56:48.5827369Z   ...
+2026-12-13T16:56:48.5828170Z # Subtest: the default model is em44 and default filename program.cow
+2026-12-13T16:56:48.5828839Z ok 28 - the default model is em44 and default filename program.cow
+2026-12-13T16:56:48.5829320Z   ---
+2026-12-13T16:56:48.5829648Z   duration_ms: 0.271303
+2026-12-13T16:56:48.5830199Z   type: 'test'
+2026-12-13T16:56:48.5830564Z   ...
+2026-12-13T16:56:48.5831299Z # Subtest: rejects unknown models, traversal and malformed options
+2026-12-13T16:56:48.5831999Z ok 29 - rejects unknown models, traversal and malformed options
+2026-12-13T16:56:48.5832453Z   ---
+2026-12-13T16:56:48.5832736Z   duration_ms: 1.49579
+2026-12-13T16:56:48.5833094Z   type: 'test'
+2026-12-13T16:56:48.5833370Z   ...
+2026-12-13T16:56:48.5833806Z # Subtest: rejects foreign or incomplete runtime bundles
+2026-12-13T16:56:48.5834310Z ok 30 - rejects foreign or incomplete runtime bundles
+2026-12-13T16:56:48.5834679Z   ---
+2026-12-13T16:56:48.5834988Z   duration_ms: 0.53003
+2026-12-13T16:56:48.5835297Z   type: 'test'
+2026-12-13T16:56:48.5835590Z   ...
+2026-12-13T16:56:48.5836103Z # Subtest: a failing stage reports its name, status and diagnostics
+2026-12-13T16:56:48.5836715Z ok 31 - a failing stage reports its name, status and diagnostics
+2026-12-13T16:56:48.5837187Z   ---
+2026-12-13T16:56:48.5837482Z   duration_ms: 1.094906
+2026-12-13T16:56:48.5837832Z   type: 'test'
+2026-12-13T16:56:48.5838168Z   ...
+2026-12-13T16:56:48.5838513Z # Subtest: output for another model is refused
+2026-12-13T16:56:48.5839016Z ok 32 - output for another model is refused
+2026-12-13T16:56:48.5839388Z   ---
+2026-12-13T16:56:48.5839697Z   duration_ms: 0.43468
+2026-12-13T16:56:48.5840292Z   type: 'test'
+2026-12-13T16:56:48.5840602Z   ...
+2026-12-13T16:56:48.5841148Z # Subtest: em44 binds the runtime directory and EM header to its compiler stages
+2026-12-13T16:56:48.5841850Z ok 33 - em44 binds the runtime directory and EM header to its compiler stages
+2026-12-13T16:56:48.5842356Z   ---
+2026-12-13T16:56:48.5842634Z   duration_ms: 0.573555
+2026-12-13T16:56:48.5842949Z   type: 'test'
+2026-12-13T16:56:48.5843259Z   ...
+2026-12-13T16:56:48.5844118Z # Subtest: em22 binds the runtime directory and EM header to its compiler stages
+2026-12-13T16:56:48.5844750Z ok 34 - em22 binds the runtime directory and EM header to its compiler stages
+2026-12-13T16:56:48.5845189Z   ---
+2026-12-13T16:56:48.5845455Z   duration_ms: 0.405668
+2026-12-13T16:56:48.5845797Z   type: 'test'
+2026-12-13T16:56:48.5846096Z   ...
+2026-12-13T16:56:48.5846484Z # Subtest: loadWasm supplies each stage binary by name
+2026-12-13T16:56:48.5846995Z ok 35 - loadWasm supplies each stage binary by name
+2026-12-13T16:56:48.5847355Z   ---
+2026-12-13T16:56:48.5847644Z   duration_ms: 0.483057
+2026-12-13T16:56:48.5847993Z   type: 'test'
+2026-12-13T16:56:48.5848258Z   ...
+2026-12-13T16:56:48.5848827Z # Subtest: the STC89 profile selects one board linker, the shared EM22 stages and the final board include
+2026-12-13T16:56:48.5849727Z ok 36 - the STC89 profile selects one board linker, the shared EM22 stages and the final board include
+2026-12-13T16:56:48.5850654Z   ---
+2026-12-13T16:56:48.5850995Z   duration_ms: 0.99952
+2026-12-13T16:56:48.5851309Z   type: 'test'
+2026-12-13T16:56:48.5851598Z   ...
+2026-12-13T16:56:48.5852205Z # Subtest: unsupported model/target pairs and missing board headers fail before stage startup
+2026-12-13T16:56:48.5853115Z ok 37 - unsupported model/target pairs and missing board headers fail before stage startup
+2026-12-13T16:56:48.5853621Z   ---
+2026-12-13T16:56:48.5853895Z   duration_ms: 0.372891
+2026-12-13T16:56:48.5854204Z   type: 'test'
+2026-12-13T16:56:48.5854484Z   ...
+2026-12-13T16:56:48.5855031Z # Subtest: a shadowed heap header or a generic EM22 layout is refused, and a fresh generic run succeeds
+2026-12-13T16:56:48.5855739Z ok 38 - a shadowed heap header or a generic EM22 layout is refused, and a fresh generic run succeeds
+2026-12-13T16:56:48.5856160Z   ---
+2026-12-13T16:56:48.5856388Z   duration_ms: 0.656945
+2026-12-13T16:56:48.5856623Z   type: 'test'
+2026-12-13T16:56:48.5856903Z   ...
+2026-12-13T16:56:48.5857331Z # Subtest: generic EM22 binds its separately packaged heap and still accepts older inline runtime bundles
+2026-12-13T16:56:48.5857936Z ok 39 - generic EM22 binds its separately packaged heap and still accepts older inline runtime bundles
+2026-12-13T16:56:48.5858334Z   ---
+2026-12-13T16:56:48.5858544Z   duration_ms: 0.691433
+2026-12-13T16:56:48.5858826Z   type: 'test'
+2026-12-13T16:56:48.5859041Z   ...
+2026-12-13T16:56:48.5859383Z 1..39
+2026-12-13T16:56:48.5859601Z # tests 39
+2026-12-13T16:56:48.5859821Z # suites 0
+2026-12-13T16:56:48.5860485Z # pass 39
+2026-12-13T16:56:48.5860738Z # fail 0
+2026-12-13T16:56:48.5861003Z # cancelled 0
+2026-12-13T16:56:48.5861238Z # skipped 0
+2026-12-13T16:56:48.5861451Z # todo 0
+2026-12-13T16:56:48.5861708Z # duration_ms 148.684687

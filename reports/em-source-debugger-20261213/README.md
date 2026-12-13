@@ -13,7 +13,17 @@ fresh-package or browser qualification. The requested
 was still queued when this checkpoint was prepared. Integration remains gated
 on that matrix and the ordinary C/C++ and C bridge checks.
 
-## Observed results
+## Partial hosted qualification
+
+The [focused contract job](https://github.com/CrispStrobe/cowgol/actions/runs/49136307842/job/151150758740)
+passed all 39 tests on Node 22.23.5, with zero failures and skips. GitHub tested
+checkout `5d5535620e4ed59beff16c27e513c45431ab290f`; its tree is exactly the
+implementation tree above. The [receipt](hosted-contracts.json) and
+[original test-step log](hosted-contracts.log) preserve this narrow result.
+This job does not build the compiler package or execute the real EM/browser
+matrix, which remains pending.
+
+## Observed local results
 
 Node 24.24.0 on Linux x86-64 ran the original
 [source-lines.cow](../../tests/em/source-lines.cow) through the public debugger
