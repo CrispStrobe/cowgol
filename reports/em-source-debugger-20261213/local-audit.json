@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "qualification": "development-overlay",
+  "recordedAt": "2026-12-13T16:57:15.324457+00:00",
+  "implementationCommit": "ddb6e2993643f5f97b02d7a63db6831d92f73e0e",
+  "implementationTree": "2cbf9591626d4e2206cc5c37bb0df8339f080e78",
+  "sourceDirty": false,
+  "cowgolIntake": {
+    "artifactId": 16679085746,
+    "workflowRunId": 49119612398,
+    "archiveSha256": "3a491345bb944e91543cf0160c67ea0ad112afee93849c89fa43ae6792ca9276",
+    "sourceCommit": "e5e152777dd2e7ad44172065de1b7ba38d02ee2e",
+    "overlaySource": "rt/em-wasm/debug-session.mjs",
+    "overlaySha256": "2b98d0417e91485acb392c0eb13675c3b81ae196906d8fa906dc6ec8bd04a9fd",
+    "overlayManifestSha256": "c5f13533a9b38c9013a47b56bcabdcf0d901e06010e7b99005b9db90f879695f",
+    "overlaySourceDirty": true
+  },
+  "ack": {
+    "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+    "archiveUrl": "https://github.com/CrispStrobe/ack/releases/download/brickwright-wasm-77307c1b76adce6d862971824382d7783385637c/ack-external-em-wasm.zip",
+    "archiveSha256": "98e15ddecf3820af24e210e6dbf1a55de9da50a1a38a9b064ef29b140b59098e"
+  },
+  "results": {
+    "focusedTests": 39,
+    "focusedFailures": 0,
+    "focusedSkips": 0,
+    "packageTests": 5,
+    "packageFailures": 0,
+    "models": [
+      "em22",
+      "em44"
+    ],
+    "optimizations": [
+      0,
+      1
+    ],
+    "completedReplays": 104,
+    "cancelledAttempts": 4,
+    "controls": 48,
+    "fullTraceEvents": 68
+  },
+  "hosted": {
+    "pullRequest": 124,
+    "ackRunId": 49136308868,
+    "observedStatus": "queued",
+    "freshCompilerAndBrowserQualification": "pending"
+  },
+  "localBrowser": {
+    "executed": false,
+    "reason": "No installed browser executable; pinned Playwright Chromium download returned HTTP 403 Site Unavailable and connection resets."
+  },
+  "sources": {
+    "rt/em-wasm/debug-session.mjs": "2b98d0417e91485acb392c0eb13675c3b81ae196906d8fa906dc6ec8bd04a9fd",
+    "rt/em-wasm/compiler-host.mjs": "4923d0bda097a8f46d236e54e623955446dee270603b0511e6642b3b1ccabd4a",
+    "scripts/build-em-wasm-tools.py": "c352232b8c07df515318b84e98172197a17db2ab28ccd7ba5886e4e8c5953622",
+    "tests/em/debug-session-chain.mjs": "2400b1ca1a5a86870ba3bd12ee8cd6f6ae50949cf4b365d0e8a092779ba77b78",
+    "tests/em/check-debug-session.mjs": "a64c33784159f42f0ef7965fe3f24405e505625cec19a0ca475481a23532755d",
+    "tests/em/runner-identity.mjs": "fe120a919d1f4b2a1e36cf3202249f8954607c93b15cbd61798a08cc4609fa8e",
+    "tests/em/wasm_packages.py": "62c700caaac454f48494c6251010bfdd501ab1beed98150f8ca0cb5b7f612bbd",
+    "tests/em/source-lines.cow": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5"
+  },
+  "files": [
+    {
+      "path": "cowgol-compiler-intake.zip",
+      "size": 276867,
+      "sha256": "3a491345bb944e91543cf0160c67ea0ad112afee93849c89fa43ae6792ca9276"
+    },
+    {
+      "path": "focused-contracts.log",
+      "size": 3794,
+      "sha256": "7696ca16cdeed5967ea7e3249f6dd5a5c443b07f9c6631b2051a183e12bd1f57"
+    },
+    {
+      "path": "node-development.json",
+      "size": 22406,
+      "sha256": "ef134133217b7fec994b6554d2815d1f1d7996cb0696874dca4bc9e1a11632aa"
+    },
+    {
+      "path": "package-contracts.log",
+      "size": 732,
+      "sha256": "fd10a071832256e6482d00ae76d1dded6ac466e0569286ac8bf381137f587b87"
+    }
+  ]
+}

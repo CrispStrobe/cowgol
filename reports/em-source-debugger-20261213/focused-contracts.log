@@ -1,0 +1,47 @@
+✔ em22 O0 binds original source, readable EM and image through its owned link (14.813879ms)
+✔ em22 O1 binds original source, readable EM and image through its owned link (2.26038ms)
+✔ em44 O0 binds original source, readable EM and image through its owned link (0.972747ms)
+✔ em44 O1 binds original source, readable EM and image through its owned link (1.66361ms)
+✔ invalid request profiles, UTF-8 limits and malformed inputs fail before compilation (11.386779ms)
+✔ argument limits are checked without concatenating or copying oversized argument arrays (5.3357ms)
+✔ project, runtime and guest inputs are snapshotted before the first asynchronous compiler stage (6.9136ms)
+✔ compiler failure and malformed generated/linked data release owned resources (1.508957ms)
+✔ a valid old image cannot conceal a failed link or a different target/language (1.304198ms)
+✔ pre-aborted and mid-compile cancellation cannot start ACK linking later (1.742819ms)
+✔ monotonic setup deadline rejects synchronous work that finishes before its timer callback can run (21.713819ms)
+✔ cancellation while hashing cannot publish a finished session and disposes ACK (1.174131ms)
+✔ stale main source, filename and image/session bindings preserve the current cursor (6.829924ms)
+✔ step modes derive their event/frame from private accepted stops, including repeated source lines (2.029793ms)
+✔ only marked breakpoints are accepted; continuation without a breakpoint runs to completion (1.640785ms)
+✔ private image and original inputs survive supplier/caller mutation; complete replay files are not recycled (1.648807ms)
+✔ malformed stop/model/output results are rejected without advancing the private cursor (3.407481ms)
+✔ cancel rejects immediately even if the supplier ignores abort, and late results stay suppressed (3.323605ms)
+✔ restart while pending invalidates the old generation and permits a fresh independent action (1.392941ms)
+✔ dispose is idempotent and invalidates an in-flight replay and every later action (1.734247ms)
+✔ dispose keeps its own reason when the supplier rejects synchronously on AbortSignal (2.547443ms)
+✔ external cancellation, deadline and guest failure preserve a valid previous stop for retry (4.97087ms)
+✔ cancellation from guest-start progress suppresses the result and all later progress (2.267731ms)
+✔ a cleanup exception cannot escape cancellation callbacks or mask the abort (2.036503ms)
+✔ models and their ACK destinations (31.185959ms)
+✔ em44 runs its own three stages in order with the native include order (3.597267ms)
+✔ em22 runs its own three stages in order with the native include order (2.521664ms)
+✔ the default model is em44 and default filename program.cow (1.82261ms)
+✔ rejects unknown models, traversal and malformed options (3.239447ms)
+✔ rejects foreign or incomplete runtime bundles (2.311227ms)
+✔ a failing stage reports its name, status and diagnostics (1.664411ms)
+✔ output for another model is refused (1.041902ms)
+✔ em44 binds the runtime directory and EM header to its compiler stages (1.267703ms)
+✔ em22 binds the runtime directory and EM header to its compiler stages (0.651503ms)
+✔ loadWasm supplies each stage binary by name (0.673767ms)
+✔ the STC89 profile selects one board linker, the shared EM22 stages and the final board include (4.725349ms)
+✔ unsupported model/target pairs and missing board headers fail before stage startup (2.034289ms)
+✔ a shadowed heap header or a generic EM22 layout is refused, and a fresh generic run succeeds (1.434554ms)
+✔ generic EM22 binds its separately packaged heap and still accepts older inline runtime bundles (2.605751ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 246.345073

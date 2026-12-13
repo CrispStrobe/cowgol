@@ -1,0 +1,10 @@
+test_arguments_reject_bad_limits (test_em_wasm_tools.PackageContract.test_arguments_reject_bad_limits) ... ok
+test_every_stage_is_a_registered_host_build (test_em_wasm_tools.PackageContract.test_every_stage_is_a_registered_host_build) ... ok
+test_host_imports_exactly_the_packaged_stages (test_em_wasm_tools.PackageContract.test_host_imports_exactly_the_packaged_stages) ... ok
+test_models_match_the_native_driver (test_em_wasm_tools.PackageContract.test_models_match_the_native_driver) ... ok
+test_runtime_bundle_carries_headers_and_objects (test_em_wasm_tools.PackageContract.test_runtime_bundle_carries_headers_and_objects) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

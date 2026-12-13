@@ -11,6 +11,13 @@ next work and scoped open tasks.
 
 ## Snapshot
 
+A source/image-bound EM replay debugger is implemented in
+[PR #124](https://github.com/CrispStrobe/cowgol/pull/124). Its
+[local development receipt](reports/em-source-debugger-20261213/README.md)
+records 104 completed EM22/EM44 replays, 48 controls and 39 focused tests.
+Fresh-package Node and browser qualification remains pending; EM-DEBUG and
+integration remain open until the requested hosted gates pass.
+
 The browser-source WASI pilot is integrated through
 [PR #122](https://github.com/CrispStrobe/cowgol/pull/122) at `d84807e5`, on the
 exact qualified implementation tree. Node 22 on Linux, Windows and Intel macOS

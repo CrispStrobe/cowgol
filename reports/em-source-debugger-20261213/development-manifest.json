@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "target": "cowgol-em-wasm-tools",
+  "models": [
+    "em44",
+    "em22"
+  ],
+  "output": "readable ACK EM for the selected target",
+  "readableEmProfiles": {
+    "stc89": {
+      "model": "em22",
+      "linker": "cowlink-stc89",
+      "includeDirectory": "/cowgol/rt/em22-stc89"
+    }
+  },
+  "ackInvocation": {
+    "language": "em",
+    "runtime": "c",
+    "targets": {
+      "em44": [
+        "em44",
+        "linux386"
+      ],
+      "em22": [
+        "em22",
+        "cpm",
+        "pc86",
+        "msdos86"
+      ]
+    }
+  },
+  "tools": [
+    "cowfe-em44",
+    "cowbe-em44",
+    "cowlink-em44",
+    "cowfe-em22",
+    "cowbe-em22",
+    "cowlink-em22",
+    "cowlink-stc89"
+  ],
+  "memoryBytes": 67108864,
+  "stackBytes": 1048576,
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "sourceRepository": "https://github.com/CrispStrobe/cowgol",
+  "sourceCommit": "e5e152777dd2e7ad44172065de1b7ba38d02ee2e",
+  "sourceDirty": true,
+  "generatedInputs": [
+    {
+      "path": ".obj/src/cowfe/+src/cowfe/+cowfe-for-em-with-ncgen/cowlink/cowfe-for-em-with-ncgen.c",
+      "size": 758690,
+      "sha256": "2c69b195b3b79e584282fcfb75bd76c1296fe44d90d8489be366428a2882fee3"
+    },
+    {
+      "path": ".obj/src/cowbe/+src/cowbe/+cowbe-for-em-with-ncgen/cowlink/cowbe-for-em-with-ncgen.c",
+      "size": 381481,
+      "sha256": "d365eb830dbd344e493fdd8f23e4a2d8cc4169ba80a89354ce6c29df4af1978c"
+    },
+    {
+      "path": ".obj/src/cowlink/+src/cowlink/+cowlink-for-em-with-ncgen/cowlink/cowlink-for-em-with-ncgen.c",
+      "size": 172375,
+      "sha256": "e08d3640660eb8baae0e1b3bcb722c10c90ca5cad06a0665e1e058543bff262c"
+    },
+    {
+      "path": ".obj/src/cowfe/+src/cowfe/+cowfe-for-em22-with-ncgen/cowlink/cowfe-for-em22-with-ncgen.c",
+      "size": 758690,
+      "sha256": "a91a38f4b43edc8a5219f98141e636b3469400357a0267f9dd2c42ba4b234e83"
+    },
+    {
+      "path": ".obj/src/cowbe/+src/cowbe/+cowbe-for-em22-with-ncgen/cowlink/cowbe-for-em22-with-ncgen.c",
+      "size": 390096,
+      "sha256": "c55c3567b07756e074123af0183d0326b54cd48b9da4e4d34e512ae80660526e"
+    },
+    {
+      "path": ".obj/src/cowlink/+src/cowlink/+cowlink-for-em22-with-ncgen/cowlink/cowlink-for-em22-with-ncgen.c",
+      "size": 174909,
+      "sha256": "a63570298d1977cfbe62dde26861b3ee2d7ab00933748c1bc5b63a74e56ce0a9"
+    },
+    {
+      "path": ".obj/src/cowlink/+src/cowlink/+cowlink-for-stc89-with-ncgen/cowlink/cowlink-for-stc89-with-ncgen.c",
+      "size": 174907,
+      "sha256": "c0a63571a65132e6b38eed1c21c46c7bb5cdff5cc8ead392a8f69deb18104624"
+    }
+  ],
+  "files": [
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "cowbe-em22.mjs",
+      "size": 60816,
+      "sha256": "a4b00a8b324f47102da9b8488b3088ba1f60327dd5d0c9b210698002fc8b2cb1"
+    },
+    {
+      "path": "cowbe-em22.wasm",
+      "size": 69715,
+      "sha256": "9e3daf2bab3340ef03fb4f9490d17d2a0181e2fe3937af17c4505bf896ceb1a7"
+    },
+    {
+      "path": "cowbe-em44.mjs",
+      "size": 60816,
+      "sha256": "20d1edc575f52fc0d2f94acbb7a6293dbf88a05790b77b1721e46eabccb7fde4"
+    },
+    {
+      "path": "cowbe-em44.wasm",
+      "size": 69226,
+      "sha256": "038df74cbe6e4acfedc1ca885b267a5de23b98e954146a7137954bf008962083"
+    },
+    {
+      "path": "cowfe-em22.mjs",
+      "size": 60816,
+      "sha256": "07f3091d9229aa84f576f82742975045c6d424d87041b33b66518a484be847c9"
+    },
+    {
+      "path": "cowfe-em22.wasm",
+      "size": 130978,
+      "sha256": "d2c6789528b20710eea777fe8c7eebefd8fd295cf7d758ef1cbe05f776868d35"
+    },
+    {
+      "path": "cowfe-em44.mjs",
+      "size": 60816,
+      "sha256": "0606896a822ab4a45f6d0d1d9d4cd3e3b722706ec02d1f5d01087475429aa781"
+    },
+    {
+      "path": "cowfe-em44.wasm",
+      "size": 130978,
+      "sha256": "e4fb858496f2688d041e34ea9c77ce41478df35cd656ba6d86c8a10269eec299"
+    },
+    {
+      "path": "cowgol-em.mjs",
+      "size": 11949,
+      "sha256": "4923d0bda097a8f46d236e54e623955446dee270603b0511e6642b3b1ccabd4a"
+    },
+    {
+      "path": "cowlink-em22.mjs",
+      "size": 60820,
+      "sha256": "267643e93ba91f51126efa68ff11f09377cbca658f193fd2348464066742661f"
+    },
+    {
+      "path": "cowlink-em22.wasm",
+      "size": 34759,
+      "sha256": "f3a53e94bb10b5bf2a04452eececb306635369c9b00158f1bfbb7aeae2ac1f6c"
+    },
+    {
+      "path": "cowlink-em44.mjs",
+      "size": 60820,
+      "sha256": "c80ad90b789a89b0ca452322882b02955a85dbb74e107b83b65c1104d27392f5"
+    },
+    {
+      "path": "cowlink-em44.wasm",
+      "size": 33835,
+      "sha256": "7894508bdbcf255cb94ed77ebdbe722423ae83e9ed382495d4d195d3acaa740c"
+    },
+    {
+      "path": "cowlink-stc89.mjs",
+      "size": 60822,
+      "sha256": "e0e9627fb9805038a2d56a65faa8bad467ceab7fec650bd79ba37aeaedf94a74"
+    },
+    {
+      "path": "cowlink-stc89.wasm",
+      "size": 34757,
+      "sha256": "dd1c9ee858f62a09d03c04e8b52a4b29e532159d3d09cfa424ca371d18cb3d2e"
+    },
+    {
+      "path": "runtime.json",
+      "size": 28956,
+      "sha256": "506e6b0d814aa15c83359c11781af0cb8829a8222f87cb8edfa1740602bebbd4"
+    },
+    {
+      "path": "cowgol-em-debug.mjs",
+      "size": 24245,
+      "sha256": "2b98d0417e91485acb392c0eb13675c3b81ae196906d8fa906dc6ec8bd04a9fd"
+    }
+  ],
+  "developmentOverlay": {
+    "originalSourceCommit": "e5e152777dd2e7ad44172065de1b7ba38d02ee2e",
+    "addedSource": "rt/em-wasm/debug-session.mjs"
+  }
+}
